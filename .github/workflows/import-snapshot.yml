@@ -1,0 +1,40 @@
+name: Import snapshot
+
+# 把托管在公开地址的源码快照（含二进制素材）解包并提交到 main。
+# 首次由 push 触发，之后可在 Actions 页面手动 workflow_dispatch 重新导入。
+on:
+  push:
+    paths:
+      - '.github/workflows/import-snapshot.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download and unpack snapshot
+        run: |
+          set -euo pipefail
+          curl -fL --retry 5 --retry-delay 5 --connect-timeout 20 -o /tmp/moesekai-src.zip "http://linnea.best/moesekai-src.zip"
+          unzip -oq /tmp/moesekai-src.zip -d .
+          ls -la
+          ls -la public public/linnea-rig examples | head -50
+
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f --ignore-unmatch probe.bin >/dev/null 2>&1 || true
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "feat: import MoeSekai AI Theater open-source snapshot"
+            git push
+          fi
