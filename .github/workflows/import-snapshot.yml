@@ -20,7 +20,19 @@ jobs:
       - name: Download and unpack snapshot
         run: |
           set -euo pipefail
-          curl -fL --retry 5 --retry-delay 5 --connect-timeout 20 -o /tmp/moesekai-src.zip "http://linnea.best/moesekai-src.zip"
+          URLS=(
+            "https://aka.doubaocdn.com/s/8XGVHM5q6Y"
+            "http://linnea.best/moesekai-src.zip"
+          )
+          ok=0
+          for u in "${URLS[@]}"; do
+            echo "trying $u"
+            if curl -fL --retry 2 --retry-delay 3 --connect-timeout 15 --max-time 240 -o /tmp/moesekai-src.zip "$u"; then
+              if unzip -tq /tmp/moesekai-src.zip >/dev/null 2>&1; then ok=1; echo "downloaded from $u"; break; fi
+            fi
+          done
+          test "$ok" = "1"
+          ls -la /tmp/moesekai-src.zip
           unzip -oq /tmp/moesekai-src.zip -d .
           ls -la
           ls -la public public/linnea-rig examples | head -50
