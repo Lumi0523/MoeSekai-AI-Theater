@@ -1,0 +1,31 @@
+{
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server/server.mjs",
+    "preview": "node server/server.mjs",
+    "build": "vite build",
+    "dev": "vite"
+  },
+  "version": "0.1.0",
+  "name": "moesekai-ai-galgame",
+  "dependencies": {
+    "@moesekai/story-agent": "^0.4.0",
+    "@moesekai/story-core": "^0.4.0",
+    "@moesekai/story-editor": "^0.4.0",
+    "framer-motion": "^12.43.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

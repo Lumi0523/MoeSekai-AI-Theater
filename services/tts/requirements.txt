@@ -1,0 +1,9 @@
+# 先在 PyTorch 官方索引装匹配你 CUDA 的 torch，再回来装其余（见 SKILL.md）
+qwen-tts>=0.1.1
+transformers==4.57.*
+fastapi>=0.110
+uvicorn>=0.29
+soundfile>=0.12
+numpy>=1.26
+pydantic>=2
+modelscope>=1.15

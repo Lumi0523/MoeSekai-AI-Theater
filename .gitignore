@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+
+# 运行时生成的数据与缓存
+data/tts-cache/
+data/acp-workspace/
+data/interop/
+data/continuous_sessions.json
+services/tts/models/
+services/asr/models/
+services/tts/ref/*.wav
+services/tts/ref/*.mp3
+!services/tts/ref/.gitkeep
+
+# 个人配置（API Key 等）
+data/minimax.local.json
+.env
+.env.*
+*.log

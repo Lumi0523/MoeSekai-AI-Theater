@@ -1,0 +1,6 @@
+# 先在 PyTorch 官方索引装匹配你 CUDA 的 torch / torchaudio，再回来装其余（见 SKILL.md）
+funasr>=1.1
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+modelscope>=1.15
